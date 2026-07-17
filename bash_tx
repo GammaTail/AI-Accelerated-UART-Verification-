@@ -1,0 +1,15 @@
+#!/bin/bash
+
+set -e
+
+verilator --binary --trace --coverage -Wno-fatal --timing -sv +incdir+verif_tx/env/ \
+  src/uart_tx.sv \
+  verif_tx/intf/uart_tx_if.sv \
+  verif_tx/env/uart_tx_pkg.sv \
+  verif_tx/test/uart_tx_test.sv \
+  verif_tx/top/tb_top.sv \
+  --top-module tb_top
+
+./obj_dir/Vtb_top
+
+verilator_coverage coverage.dat

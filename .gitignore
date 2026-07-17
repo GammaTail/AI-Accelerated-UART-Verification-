@@ -1,0 +1,4 @@
+sim/
+onnxruntime-linux-x64-1.16.1/
+obj_dir/
+*.vcd
